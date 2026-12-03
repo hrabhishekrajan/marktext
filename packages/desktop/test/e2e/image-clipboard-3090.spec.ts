@@ -49,7 +49,7 @@ test.describe('image clipboard interoperability (#3090)', () => {
   }
 
   test.beforeAll(async() => {
-    fixture = mkdtempSync(join(tmpdir(), 'marktext-image-clipboard-'))
+    fixture = mkdtempSync(join(tmpdir(), 'inkwell-image-clipboard-'))
     mkdirSync(join(fixture, 'source/assets'), { recursive: true })
     mkdirSync(join(fixture, 'target/assets'), { recursive: true })
     copyFileSync(resolve('static/logo-96px.png'), join(fixture, 'source/assets/source.png'))

@@ -63,7 +63,7 @@ test('Save As releases the original path so a second-instance request can reopen
   writeFileSync(other, 'Another editor window')
   const opened = app.waitForEvent('window')
   await app.evaluate(({ app }, pathname) => {
-    const argv = ['marktext', '--new-window', pathname]
+    const argv = ['inkwell', '--new-window', pathname]
     app.emit('second-instance', {}, argv, '/', { argv })
   }, other)
   const second = await opened
@@ -71,7 +71,7 @@ test('Save As releases the original path so a second-instance request can reopen
     'Another editor window'
   )
   await app.evaluate(({ app }, pathname) => {
-    const argv = ['marktext', pathname]
+    const argv = ['inkwell', pathname]
     app.emit('second-instance', {}, argv, '/', { argv })
   }, pathname)
   await expect

@@ -13,7 +13,7 @@ import {
 } from './helpers'
 
 test('--read-only opens every CLI file in reading mode without writing', async() => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'marktext-cli-read-only-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'inkwell-cli-read-only-'))
   const firstPath = path.join(directory, 'first.md')
   const secondPath = path.join(directory, 'second.md')
   writeFileSync(firstPath, 'first\n')
@@ -73,7 +73,7 @@ test('--read-only locks an existing writable tab without dropping its dirty buff
         })
       },
       {
-        argv: ['marktext', '--read-only', path.basename(filePath)],
+        argv: ['inkwell', '--read-only', path.basename(filePath)],
         workingDirectory: path.dirname(filePath)
       }
     )
@@ -103,7 +103,7 @@ test('--new-window --read-only combines both options on second-instance', async(
         })
       },
       {
-        argv: ['marktext', '--new-window', '--read-only', 'second.md'],
+        argv: ['inkwell', '--new-window', '--read-only', 'second.md'],
         workingDirectory: path.dirname(filePath)
       }
     )
@@ -120,7 +120,7 @@ test('--new-window --read-only combines both options on second-instance', async(
 })
 
 test('--read-only does not create a named buffer for a missing file', async() => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'marktext-cli-read-only-missing-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'inkwell-cli-read-only-missing-'))
   const missingPath = path.join(directory, 'missing.md')
   const { app, page } = await launchElectron(['--read-only', missingPath], {
     preferences: { startUpAction: 'blank' }

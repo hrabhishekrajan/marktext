@@ -30,7 +30,7 @@ test.describe('image preview copying', () => {
   }
 
   test.beforeAll(async() => {
-    fixture = mkdtempSync(join(tmpdir(), 'marktext-preview-copy-'))
+    fixture = mkdtempSync(join(tmpdir(), 'inkwell-preview-copy-'))
     imagePath = join(fixture, 'source.png')
     copyFileSync(resolve('static/logo-96px.png'), imagePath)
     server = createServer((req, res) => {

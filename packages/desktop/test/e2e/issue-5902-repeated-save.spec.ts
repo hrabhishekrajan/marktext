@@ -13,7 +13,7 @@ import {
 
 test('keeps dirty text after a delayed repeat of the last auto-save', async() => {
   const testInfo = test.info()
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-5902-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-5902-'))
   const pathname = path.join(root, 'notes.md')
   fs.writeFileSync(pathname, 'Original paragraph.\n')
   const { app, page } = await launchElectron([pathname], {

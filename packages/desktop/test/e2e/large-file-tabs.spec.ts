@@ -5,7 +5,7 @@ import path from 'node:path'
 import { launchElectron, waitForEditor, waitForMenuReady } from './helpers'
 
 test('large table documents restore scroll position when switching tabs (#5860)', async() => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'marktext-large-tabs-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'inkwell-large-tabs-'))
   const largePath = path.join(directory, 'large.md')
   const smallPath = path.join(directory, 'small.md')
   const section = [

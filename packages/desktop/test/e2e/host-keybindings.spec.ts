@@ -198,7 +198,7 @@ test.describe('host-owned keybindings', () => {
       executablePath: getElectronPath(),
       cwd: resolve(__dirname, '../..'),
       args: [resolve(__dirname, '../..'), '--user-data-dir', profile],
-      env: { ...process.env, MARKTEXT_ERROR_INTERACTION: '1' }
+      env: { ...process.env, INKWELL_ERROR_INTERACTION: '1' }
     })
     page = await app.firstWindow()
     await waitForEditor(page)

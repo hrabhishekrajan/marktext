@@ -87,7 +87,7 @@ test.describe('media IPC bridge', () => {
   })
 
   test('Unicode text round-trips through the clipboard bridge', async() => {
-    const text = 'MarkText 剪贴板 📝'
+    const text = 'Inkwell 剪贴板 📝'
     expect(await page.evaluate((value) => window.electron.clipboard.writeText(value), text)).toBe(
       true
     )
@@ -102,7 +102,7 @@ test.describe('media IPC bridge', () => {
   })
 
   test('native copied files retain Unicode, spaces and URL characters', async() => {
-    const dir = mkdtempSync(join(tmpdir(), 'marktext-clipboard-'))
+    const dir = mkdtempSync(join(tmpdir(), 'inkwell-clipboard-'))
     const file = join(dir, '图片 #1.png')
     writeFileSync(file, '')
     try {

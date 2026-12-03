@@ -52,7 +52,7 @@ const dropImage = async(page: Page, pathname: string): Promise<void> => {
 
 for (const outcome of ['prompt-cancel', 'native-cancel', 'saved', 'failed', 'copy-failed'] as const) {
   test(`relative-directory image drop: ${outcome}`, async() => {
-    const root = mkdtempSync(join(tmpdir(), 'marktext-2561-'))
+    const root = mkdtempSync(join(tmpdir(), 'inkwell-2561-'))
     const globalImages = join(root, 'global')
     mkdirSync(globalImages)
     const source = join(root, 'shot.png')

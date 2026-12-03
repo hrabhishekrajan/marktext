@@ -20,7 +20,7 @@ interface Fixture {
 }
 
 const createFixture = (): Fixture => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-reveal-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-reveal-'))
   const bulk = path.join(root, 'a-bulk')
   const target = path.join(root, 'z-target')
   fs.mkdirSync(bulk, { recursive: true })
