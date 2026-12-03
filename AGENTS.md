@@ -4,11 +4,11 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## Project Overview
 
-MarkText is a WYSIWYG markdown editor built on Electron + Vue 3. It supports CommonMark, GitHub Flavored Markdown, math (KaTeX), Mermaid diagrams, PlantUML, and multiple editing modes (focus, typewriter, source-code).
+Inkwell is a WYSIWYG markdown editor built on Electron + Vue 3. It supports CommonMark, GitHub Flavored Markdown, math (KaTeX), Mermaid diagrams, PlantUML, and multiple editing modes (focus, typewriter, source-code).
 
 - **Version**: see `package.json`
 - **License**: MIT
-- **Repository**: <https://github.com/marktext/marktext>
+- **Repository**: <https://github.com/hrabhishekrajan/inkwell>
 
 ## Tech Stack
 
@@ -36,7 +36,7 @@ root holds only shared tooling and CI-facing scripts.
 ```
 <repo-root>/
   package.json              Workspace orchestrator — desktop commands proxy to
-                            packages/desktop via `pnpm --filter marktext`;
+                            packages/desktop via `pnpm --filter inkwell`;
                             lint, formatting and maintenance run at root.
   pnpm-workspace.yaml       Workspace packages, including Muya examples/E2E,
                             dependency overrides and allowBuilds.
@@ -54,7 +54,7 @@ root holds only shared tooling and CI-facing scripts.
                             `directories.output: ../../dist` so CI artifact
                             globs `dist/*` still apply).
   packages/
-    desktop/                The Electron app (name: "marktext").
+    desktop/                The Electron app (name: "inkwell").
       package.json          Holds all Electron / Vue / build-time deps and
                             the dev/build/test/typecheck scripts. Depends on
                             @muyajs/core via workspace:*.
@@ -96,7 +96,7 @@ root holds only shared tooling and CI-facing scripts.
         types/              Ambient .d.ts declarations.
     muya/                   TypeScript rewrite of muya
                             (name: "@muyajs/core"; upstream:
-                            https://github.com/marktext/muya). Built on
+                            https://github.com/inkwell/muya). Built on
                             ot-json1 + ot-text-unicode + snabbdom + marked
                             + rxjs. Self-contained: own eslint config
                             (antfu), own stylelint, own madge, own vitest
@@ -111,7 +111,7 @@ root holds only shared tooling and CI-facing scripts.
                             only via muya-e2e.yml; Firefox + WebKit are
                             available locally with exclusions documented
                             in e2e/README.md and playwright.config.ts.
-    website/                marktext-website (Next.js 15 + React 19).
+    website/                inkwell-website (Next.js 15 + React 19).
                             Own lint/typecheck scripts and website-deploy CI;
                             OpenNext + Cloudflare Workers hosting.
       content/docs/         User and developer Markdown documentation.
@@ -124,7 +124,7 @@ The root has no `src/`, `test/`, `static/`, or `build/` of its own anymore — t
 ## Development Workflow
 
 All commands run from the repo root. The root `package.json` proxies every
-desktop-specific script to `packages/desktop` via `pnpm --filter marktext`,
+desktop-specific script to `packages/desktop` via `pnpm --filter inkwell`,
 so the names and behavior are unchanged from the pre-monorepo layout.
 
 ```bash
@@ -155,8 +155,8 @@ pnpm run perf:inspect       # attach when ready
 pnpm run perf:inspect-brk   # break on first line
 
 # Website (validated and deployed by website-deploy.yml)
-pnpm --filter marktext-website dev      # Next.js dev server
-pnpm --filter marktext-website build    # Next.js build → packages/website/.next/
+pnpm --filter inkwell-website dev      # Next.js dev server
+pnpm --filter inkwell-website build    # Next.js build → packages/website/.next/
 ```
 
 To launch existing bundles without rebuilding, run
@@ -202,7 +202,7 @@ pnpm -C packages/desktop exec playwright test -g 'partial test name'
 Root test commands cover desktop only. Muya checks use
 `pnpm --filter @muyajs/core test` and `pnpm --filter @muyajs/core test:spec`;
 its browser suite uses `pnpm --filter muya-e2e e2e:chromium`. Website checks use
-`pnpm --filter marktext-website lint` and `pnpm --filter marktext-website type-check`.
+`pnpm --filter inkwell-website lint` and `pnpm --filter inkwell-website type-check`.
 
 ## Code Style
 

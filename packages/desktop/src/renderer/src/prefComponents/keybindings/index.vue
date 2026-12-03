@@ -134,7 +134,7 @@ watch(conflict, (value) => {
   })
 })
 const selectedShortcutId = ref<string | null>(null)
-const showDebugTools = Boolean(window.marktext?.env?.debug)
+const showDebugTools = Boolean(window.inkwell?.env?.debug)
 onMounted(() => { void keybindings.ensureLoaded() })
 
 const restoreDefaults = (): void => {

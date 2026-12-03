@@ -39,7 +39,7 @@ import EditorWindow from 'main_renderer/windows/editor'
 import SettingWindow from 'main_renderer/windows/setting'
 
 const makeAccessor = () => ({
-  env: { debug: false, paths: { userDataPath: '/tmp/marktext-test' } },
+  env: { debug: false, paths: { userDataPath: '/tmp/inkwell-test' } },
   preferences: {
     getAll: () => ({}),
     getPreferredEol: () => 'lf'

@@ -12,7 +12,7 @@ import { contentSha256 } from 'common/filesystem'
 
 const directories: string[] = []
 const profile = async(): Promise<string> => {
-  const directory = await mkdtemp(join(tmpdir(), 'marktext-new-state-'))
+  const directory = await mkdtemp(join(tmpdir(), 'inkwell-new-state-'))
   directories.push(directory)
   return directory
 }

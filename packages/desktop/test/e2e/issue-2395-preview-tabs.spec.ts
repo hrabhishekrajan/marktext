@@ -16,7 +16,7 @@ test.describe('Issue #2395 sidebar preview tabs', () => {
   let projectDir: string
 
   const launchProject = async(preferences: Record<string, unknown> = {}, metadataDelayMs = 0): Promise<void> => {
-    projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-preview-'))
+    projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-preview-'))
     for (const name of ['alpha', 'beta', 'gamma']) {
       fs.writeFileSync(path.join(projectDir, `${name}.md`), `# ${name}\n`, 'utf-8')
     }

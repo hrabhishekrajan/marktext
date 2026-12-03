@@ -5,7 +5,7 @@ import path from 'node:path'
 import { launchElectron } from './helpers'
 
 test('CLI opens a named buffer without writing until Save (#2143)', async() => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'marktext-2143-e2e-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'inkwell-2143-e2e-'))
   const pathname = path.join(directory, 'first.md')
   const { app, page } = await launchElectron([pathname], { windowLayout: { showTabBar: true },
     preferences: { openFilesInNewWindow: false, autoSave: false,}
@@ -36,7 +36,7 @@ test('CLI opens a named buffer without writing until Save (#2143)', async() => {
         .toEqual({ minimized: true, hidden: process.platform === 'darwin' })
     }
     await app.evaluate(({ app }, workingDirectory) => {
-      const argv = ['marktext', 'second.md']
+      const argv = ['inkwell', 'second.md']
       app.emit('second-instance', {}, argv, workingDirectory, { argv })
     }, directory)
     await expect(page.locator('.tabs-container > li').filter({ hasText: 'second.md' })).toHaveCount(
@@ -55,7 +55,7 @@ test('CLI opens a named buffer without writing until Save (#2143)', async() => {
         .toEqual({ minimized: false, hidden: false, active: true })
     }
     await app.evaluate(({ app }, workingDirectory) => {
-      const argv = ['marktext', 'second.md']
+      const argv = ['inkwell', 'second.md']
       app.emit('second-instance', {}, argv, workingDirectory, { argv })
     }, directory)
     await expect(page.locator('.tabs-container > li').filter({ hasText: 'second.md' })).toHaveCount(
@@ -70,7 +70,7 @@ test('CLI opens a named buffer without writing until Save (#2143)', async() => {
     expect(existsSync(path.join(directory, 'second.md'))).toBe(false)
 
     await app.evaluate(({ app }, workingDirectory) => {
-      const argv = ['marktext', '--new-window', 'third.md']
+      const argv = ['inkwell', '--new-window', 'third.md']
       app.emit('second-instance', {}, argv, workingDirectory, { argv })
     }, directory)
     await expect.poll(() => app.windows().length).toBe(2)

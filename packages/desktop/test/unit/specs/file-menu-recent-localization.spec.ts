@@ -9,7 +9,7 @@ const translations = vi.hoisted(() => ({
 
 vi.mock('electron', () => ({ app: { quit: vi.fn() } }))
 vi.mock('main_renderer/menu/actions/file', () => ({}))
-vi.mock('main_renderer/menu/actions/marktext', () => ({ userSetting: vi.fn() }))
+vi.mock('main_renderer/menu/actions/inkwell', () => ({ userSetting: vi.fn() }))
 vi.mock('main_renderer/i18n', () => ({
   t: (key: keyof typeof translations) => translations[key] ?? key
 }))

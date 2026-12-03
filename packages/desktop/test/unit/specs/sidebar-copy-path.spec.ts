@@ -6,7 +6,7 @@ const { writeText, invoke } = vi.hoisted(() => ({ writeText: vi.fn(), invoke: vi
 vi.hoisted(() => {
   const w = globalThis as unknown as { window?: Record<string, unknown> }
   w.window ??= {}
-  w.window.marktext = { env: { windowId: 1 } }
+  w.window.inkwell = { env: { windowId: 1 } }
   w.window.path = {
     sep: '/',
     normalize: (p: string) => p,

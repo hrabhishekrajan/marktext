@@ -12,7 +12,7 @@ import { createPlatformPath } from 'common/filesystem/platformPath'
 const ipcListeners = new Map<string, (...args: unknown[]) => void>()
 const win = globalThis as unknown as { window: Record<string, unknown> }
 win.window = win.window ?? {}
-win.window.marktext = { env: { windowId: 1 } }
+win.window.inkwell = { env: { windowId: 1 } }
 win.window.DIRNAME = ''
 win.window.path = {
   sep: win32.SEPARATOR,

@@ -150,7 +150,7 @@ test.describe('Format -> Image edit tool wiring', () => {
 })
 
 test('choosing a local image hides the selector after closing and reopening all tabs', async() => {
-  const fixture = mkdtempSync(join(tmpdir(), 'marktext-image-selector-'))
+  const fixture = mkdtempSync(join(tmpdir(), 'inkwell-image-selector-'))
   const imagePath = join(fixture, 'selected.svg')
   writeFileSync(
     imagePath,
@@ -212,7 +212,7 @@ for (const [key, expectedOffset] of [
   ['ArrowRight', 16]
 ] as const) {
   test(`${key} in the image address field moves its caret without changing the image selection`, async() => {
-    const fixture = mkdtempSync(join(tmpdir(), 'marktext-image-edit-key-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'inkwell-image-edit-key-'))
     const imagePath = join(fixture, 'selected-image.svg')
     writeFileSync(
       imagePath,

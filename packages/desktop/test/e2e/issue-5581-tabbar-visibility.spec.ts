@@ -25,7 +25,7 @@ test.describe('Issue #5581 tab bar visibility', () => {
   let directory: string
 
   test.beforeEach(async() => {
-    directory = mkdtempSync(path.join(tmpdir(), 'marktext-5581-'))
+    directory = mkdtempSync(path.join(tmpdir(), 'inkwell-5581-'))
     for (const filename of ['first.md', 'second.md']) {
       writeFileSync(path.join(directory, filename), `# ${filename}\n`)
     }

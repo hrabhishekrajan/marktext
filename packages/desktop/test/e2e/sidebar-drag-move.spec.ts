@@ -146,14 +146,14 @@ test('blocks a folder move while another window has an open descendant', async()
   const child = path.join(directory, 'chapter', 'child.md')
   const opened = app.waitForEvent('window')
   await app.evaluate(({ app }, pathname) => {
-    const argv = ['marktext', '--new-window', pathname]
+    const argv = ['inkwell', '--new-window', pathname]
     app.emit('second-instance', {}, argv, '/', { argv })
   }, child)
   const second = await opened
   await expect(second.getByRole('textbox', { name: 'Document', exact: true })).toContainText('Child text')
   await page.bringToFront()
   await row(path.join(directory, 'chapter')).dragTo(row(path.join(directory, 'notes')))
-  await expect(page.getByText('Close this file and any documents inside this folder in other MarkText windows before moving it.')).toBeVisible()
+  await expect(page.getByText('Close this file and any documents inside this folder in other Inkwell windows before moving it.')).toBeVisible()
   expect(fs.existsSync(child)).toBe(true)
   expect(fs.existsSync(path.join(directory, 'notes', 'chapter'))).toBe(false)
   await expectNoRendererErrors(app)

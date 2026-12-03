@@ -21,7 +21,7 @@ describe('QuickOpenRecentCommand', () => {
           send
         }
       },
-      marktext: { env: { windowId: 7 } },
+      inkwell: { env: { windowId: 7 } },
       path: {
         basename: path.posix.basename,
         dirname: path.posix.dirname

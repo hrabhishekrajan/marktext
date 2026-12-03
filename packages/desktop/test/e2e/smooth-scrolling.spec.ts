@@ -8,7 +8,7 @@ const hasDisableSwitch = (app: ElectronApplication) =>
   app.evaluate(({ app }) => app.commandLine.hasSwitch('disable-smooth-scrolling'))
 
 for (const initiallyEnabled of [true, false]) {
-  test(`turning smooth scrolling ${initiallyEnabled ? 'off' : 'on'} takes effect after restarting MarkText`, async() => {
+  test(`turning smooth scrolling ${initiallyEnabled ? 'off' : 'on'} takes effect after restarting Inkwell`, async() => {
     const preferences = initiallyEnabled ? { language: 'en' } : { language: 'en', smoothScrolling: false }
     const { app, page, filePath } = await launchWithMarkdown('# Smooth scrolling\n', { preferences })
     const userDataDir = await app.evaluate(({ app }) => app.getPath('userData'))
@@ -21,7 +21,7 @@ for (const initiallyEnabled of [true, false]) {
       await settings.locator('.pref-autocomplete li').first().click()
       const control = settings.locator('#setting-smoothScrolling')
       await expect(control).toBeFocused()
-      await expect(control.getByText(/Restart MarkText/)).toBeVisible()
+      await expect(control.getByText(/Restart Inkwell/)).toBeVisible()
       const toggle = control.getByRole('switch')
       await expect(toggle).toBeChecked({ checked: initiallyEnabled })
       await toggle.locator('..').click()

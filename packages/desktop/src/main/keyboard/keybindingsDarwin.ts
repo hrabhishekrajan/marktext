@@ -5,7 +5,7 @@
 const keybindings: Map<string, string> = new Map([
   ['mt.hide', 'Command+H'],
   ['mt.hide-others', 'Command+Option+H'],
-  ['file.preferences', 'Command+,'], // located under MarkText menu in macOS only
+  ['file.preferences', 'Command+,'], // located under Inkwell menu in macOS only
 
   ['file.new-window', 'Command+N'],
   ['file.new-tab', 'Command+T'],
