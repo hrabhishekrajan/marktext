@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expectNoRendererErrors, launchWithMarkdown, toggleReadingMode } from './helpers'
 
-const evidenceDirectory = process.env.MARKTEXT_SELECTION_EVIDENCE_DIR
+const evidenceDirectory = process.env.INKWELL_SELECTION_EVIDENCE_DIR
 const modifier = process.platform === 'darwin' ? 'Meta' : 'Control'
 const TABLE_DOCUMENT =
   'Before selection table\n\n| a | b |\n| --- | --- |\n| c | d |\n\nAfter entire document\n'
@@ -41,13 +41,13 @@ const recordObservation = async(observation: object): Promise<void> => {
   }
 }
 
-test.describe('selection review regressions in MarkText Electron', () => {
+test.describe('selection review regressions in Inkwell Electron', () => {
   let app: ElectronApplication | undefined
   let page: Page
   let fixtureDirectory: string
 
   test.beforeEach(async() => {
-    fixtureDirectory = mkdtempSync(join(tmpdir(), 'marktext-selection-fixture-'))
+    fixtureDirectory = mkdtempSync(join(tmpdir(), 'inkwell-selection-fixture-'))
     if (evidenceDirectory)
       mkdirSync(evidenceDirectory, {
         recursive: true
@@ -192,7 +192,7 @@ test.describe('selection review regressions in MarkText Electron', () => {
       const observed = await page.evaluate((collapsed) => {
         const content = document.querySelector('.editor-component .mu-content') as ContentElement
         const active = content.__MUYA_BLOCK__.muya
-        // MarkText has one engine per window. Use its actual bundled constructor
+        // Inkwell has one engine per window. Use its actual bundled constructor
         // to exercise the shared-document ownership contract in this renderer.
         const Engine = active.constructor as typeof Muya
         const host = document.createElement('div')

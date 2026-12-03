@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { resolveMermaidTheme } from '../../../src/common/theme'
 
 describe('resolveMermaidTheme', () => {
-  it('uses the light theme setting for light MarkText themes', () => {
+  it('uses the light theme setting for light Inkwell themes', () => {
     expect(resolveMermaidTheme('light', 'forest', 'dark')).toBe('forest')
     expect(resolveMermaidTheme('graphite', 'forest', 'dark')).toBe('forest')
   })
 
-  it('uses the dark theme setting for dark MarkText themes', () => {
+  it('uses the dark theme setting for dark Inkwell themes', () => {
     expect(resolveMermaidTheme('dark', 'forest', 'dark')).toBe('dark')
     expect(resolveMermaidTheme('dracula', 'forest', 'dark')).toBe('dark')
   })

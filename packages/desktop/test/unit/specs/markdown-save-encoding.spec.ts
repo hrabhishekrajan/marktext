@@ -12,7 +12,7 @@ let directory: string
 let pathname: string
 
 beforeEach(() => {
-  directory = mkdtempSync(path.join(tmpdir(), 'marktext-5614-'))
+  directory = mkdtempSync(path.join(tmpdir(), 'inkwell-5614-'))
   pathname = path.join(directory, 'note.md')
 })
 

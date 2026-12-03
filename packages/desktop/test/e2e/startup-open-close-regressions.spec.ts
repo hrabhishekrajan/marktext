@@ -123,7 +123,7 @@ for (const initialDirty of [false, true]) {
     const { app, page } = await launch([firstPath], { startUpAction: 'blank' })
     const opened = app.waitForEvent('window')
     await app.evaluate(({ app }, pathname) => {
-      const argv = ['marktext', '--new-window', pathname]
+      const argv = ['inkwell', '--new-window', pathname]
       app.emit('second-instance', {}, argv, '/', { argv })
     }, secondPath)
     const second = await opened

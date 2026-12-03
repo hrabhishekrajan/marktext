@@ -31,7 +31,7 @@ const deferred = () => {
   return { promise, resolve }
 }
 const setup = async(recoveryHooks: StorageHooks = {}, metadataHooks: StorageHooks = {}) => {
-  const directory = await mkdtemp(join(tmpdir(), 'marktext-checkpoint-'))
+  const directory = await mkdtemp(join(tmpdir(), 'inkwell-checkpoint-'))
   directories.push(directory)
   const window = windowSnapshot()
   const document: DocumentSnapshot = {

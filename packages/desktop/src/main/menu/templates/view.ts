@@ -101,7 +101,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
     submenu
   }
 
-  if (global.MARKTEXT_DEBUG) {
+  if (global.INKWELL_DEBUG) {
     submenu.push({
       type: 'separator'
     })

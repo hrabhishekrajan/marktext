@@ -15,7 +15,7 @@ let targetDirectory: string
 const fakeWindow = {} as never
 
 beforeEach(async() => {
-  root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'marktext-move-')))
+  root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'inkwell-move-')))
   source = path.join(root, 'draft.md')
   targetDirectory = path.join(root, 'notes')
   await fs.outputFile(source, 'original')

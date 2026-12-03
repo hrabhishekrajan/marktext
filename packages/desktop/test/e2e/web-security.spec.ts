@@ -24,7 +24,7 @@ test.beforeAll(async() => {
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('Missing server port')
   origin = `http://127.0.0.1:${address.port}`
-  directory = mkdtempSync(join(tmpdir(), 'marktext-security-中文 空格-'))
+  directory = mkdtempSync(join(tmpdir(), 'inkwell-security-中文 空格-'))
   writeFileSync(join(directory, '图片.svg'), svg)
   const document = join(directory, 'note.md')
   writeFileSync(document, [

@@ -5,7 +5,7 @@ import { createPinia, setActivePinia } from 'pinia'
 vi.hoisted(() => {
   const w = globalThis as unknown as {
     window?: {
-      marktext?: { env?: { windowId?: number } }
+      inkwell?: { env?: { windowId?: number } }
       path?: {
         sep: string
         normalize: (p: string) => string
@@ -19,7 +19,7 @@ vi.hoisted(() => {
     }
   }
   w.window ??= {}
-  w.window.marktext ??= { env: { windowId: 1 } }
+  w.window.inkwell ??= { env: { windowId: 1 } }
   w.window.path ??= {
     sep: '/',
     normalize: (p) => p,

@@ -98,7 +98,7 @@ const runToFile = async(
 const lookupFolders: string[] = []
 
 const makeLookupFolder = (): string => {
-  const folder = mkdtempSync(path.join(tmpdir(), 'marktext-pandoc-lookup-'))
+  const folder = mkdtempSync(path.join(tmpdir(), 'inkwell-pandoc-lookup-'))
   lookupFolders.push(folder)
   return folder
 }
@@ -107,12 +107,12 @@ describe('pandoc export', () => {
   beforeEach(() => {
     // A real executable, so resolution stops at the override. child_process is
     // mocked here, and a fall-through to the login shell would hang on it.
-    process.env.MARKTEXT_PANDOC = process.execPath
+    process.env.INKWELL_PANDOC = process.execPath
   })
 
   afterEach(() => {
     spawnMock.mockReset()
-    delete process.env.MARKTEXT_PANDOC
+    delete process.env.INKWELL_PANDOC
     for (const folder of lookupFolders.splice(0)) {
       rmSync(folder, { recursive: true, force: true })
     }

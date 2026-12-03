@@ -35,7 +35,7 @@ const dropImage = async(page: Page, pathname: string): Promise<void> => {
 
 for (const name of ['price$$list', 'notes$&todo']) {
   test(`\${filename} image folder keeps "${name}" verbatim`, async() => {
-    const root = mkdtempSync(join(tmpdir(), 'marktext-filename-'))
+    const root = mkdtempSync(join(tmpdir(), 'inkwell-filename-'))
     const source = join(root, 'shot.png')
     writeFileSync(
       source,

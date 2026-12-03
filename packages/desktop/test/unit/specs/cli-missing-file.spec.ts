@@ -16,7 +16,7 @@ vi.mock('electron-log', () => ({ default: { error: vi.fn() } }))
 
 const directories: string[] = []
 const tempDirectory = () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'marktext-2143-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'inkwell-2143-'))
   directories.push(directory)
   return directory
 }

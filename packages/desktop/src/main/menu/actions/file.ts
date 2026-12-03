@@ -18,7 +18,7 @@ import {
   isDangerousExecutableFile,
   isMarkdownFile
 } from 'common/filesystem/paths'
-import { checkUpdates, userSetting } from './marktext'
+import { checkUpdates, userSetting } from './inkwell'
 import { COMMANDS } from '../../commands'
 import type { CommandManager } from '../../commands'
 import { EXTENSION_HASN, PANDOC_EXTENSIONS, URL_REG } from '../../config'

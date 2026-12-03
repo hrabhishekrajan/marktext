@@ -69,7 +69,7 @@ const closeWindow = async(app: ElectronApplication): Promise<void> => {
 }
 
 const setup = async(draft: boolean) => {
-  const directory = mkdtempSync(join(tmpdir(), 'marktext-5596-'))
+  const directory = mkdtempSync(join(tmpdir(), 'inkwell-5596-'))
   directories.push(directory)
   const filePath = join(directory, 'existing.md')
   const savePath = draft ? join(directory, 'saved-draft.md') : filePath

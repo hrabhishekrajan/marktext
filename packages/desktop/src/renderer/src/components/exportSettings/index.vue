@@ -512,11 +512,11 @@ const onSelectChange = (key: string, value: unknown) => {
 }
 
 const loadThemesFromDisk = async () => {
-  // marktext.paths is attached to `window` at runtime by bootstrap.ts but
+  // inkwell.paths is attached to `window` at runtime by bootstrap.ts but
   // isn't part of the typed contextBridge surface. Cast through `unknown`.
-  const marktext = (window as unknown as { marktext?: { paths?: { userDataPath?: string } } })
-    .marktext
-  const userDataPath = marktext?.paths?.userDataPath
+  const inkwell = (window as unknown as { inkwell?: { paths?: { userDataPath?: string } } })
+    .inkwell
+  const userDataPath = inkwell?.paths?.userDataPath
   if (!userDataPath) return
   const themeDir = window.path.join(userDataPath, 'themes/export')
 

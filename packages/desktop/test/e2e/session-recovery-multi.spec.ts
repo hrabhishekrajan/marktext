@@ -285,7 +285,7 @@ test('stale ordinary-file windows collapse to one blank fallback and an explicit
     running = first.app
     const next = first.app.waitForEvent('window')
     await first.app.evaluate(({ app }, pathname) => {
-      const argv = ['marktext', '--new-window', pathname]
+      const argv = ['inkwell', '--new-window', pathname]
       app.emit('second-instance', {}, argv, '/', { argv })
     }, secondPath)
     const second = await next
@@ -535,7 +535,7 @@ test('two windows on the same workspace restore their own draft, document identi
       .toBe('recovery')
     const next = first.app.waitForEvent('window')
     await first.app.evaluate(({ app }, root) => {
-      const argv = ['marktext', '--new-window', root]
+      const argv = ['inkwell', '--new-window', root]
       app.emit('second-instance', {}, argv, '/', { argv })
     }, root)
     const second = await next

@@ -17,7 +17,7 @@ describe('CLI parser', () => {
         '/app'
       )
     ).toEqual(['--inspect=0', '--remote-debugging-port=0', '/notes'])
-    expect(userArguments(['marktext', '/notes'], false)).toEqual(['/notes'])
+    expect(userArguments(['inkwell', '/notes'], false)).toEqual(['/notes'])
   })
   it('parses --read-only without treating it as a path', () => {
     const args = parseArgs(['--read-only', 'note.md'])

@@ -26,7 +26,7 @@ test.describe('New File on a collapsed folder (#3439)', () => {
   let root: string
 
   test.beforeAll(async() => {
-    root = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-collapsed-folder-'))
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-collapsed-folder-'))
     fs.mkdirSync(path.join(root, 'nested'))
     const launched = await launchElectron([root], { userDataDir: `${root}-profile`, windowLayout: { showSideBar: true },
       preferences: { restoreLayoutState: true, language: 'en' }

@@ -18,7 +18,7 @@ test.describe('File icons in the built application', () => {
   const names = ['notes.md', 'Dockerfile-Notes.md', 'notes.markdown', 'notes.mdown', 'notes.mkd']
 
   test.beforeAll(async() => {
-    directory = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-file-icons-'))
+    directory = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-file-icons-'))
     for (const name of names) fs.writeFileSync(path.join(directory, name), '# Icon verification\n')
     const launched = await launchWithMarkdown('\n', {
       windowLayout: { showSideBar: true },

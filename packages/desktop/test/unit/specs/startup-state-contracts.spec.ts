@@ -16,7 +16,7 @@ import type { DocumentSnapshot, WindowSnapshot } from '../../../src/shared/types
 
 const directories: string[] = []
 const temporaryDirectory = (): string => {
-  const directory = mkdtempSync(join(tmpdir(), 'marktext-state-contract-'))
+  const directory = mkdtempSync(join(tmpdir(), 'inkwell-state-contract-'))
   directories.push(directory)
   return directory
 }

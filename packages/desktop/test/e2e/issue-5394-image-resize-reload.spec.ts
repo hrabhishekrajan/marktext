@@ -15,7 +15,7 @@ const changed = original.replace('Some text before the image.', 'Changed on disk
 
 for (const scenario of ['reload-auto-save', 'reload-no-auto-save', 'undo'] as const) {
   test(`5394: cancels image resize during ${scenario}`, async() => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-5394-'))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-5394-'))
     const filePath = path.join(dir, 'doc.md')
     fs.writeFileSync(filePath, original)
     fs.writeFileSync(

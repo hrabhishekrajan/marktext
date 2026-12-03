@@ -17,7 +17,7 @@ test.describe('#5631 folder collapse state survives a sidebar view switch', () =
   let projectDir: string
 
   test.beforeAll(async() => {
-    projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-5631-'))
+    projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'inkwell-5631-'))
     fs.writeFileSync(path.join(projectDir, 'readme.md'), '# Readme\n', 'utf-8')
     fs.mkdirSync(path.join(projectDir, 'sub', 'nested'), { recursive: true })
     fs.writeFileSync(path.join(projectDir, 'sub', 'nested', 'note.md'), '# Note\n', 'utf-8')

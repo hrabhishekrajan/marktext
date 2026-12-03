@@ -26,18 +26,18 @@ const exportToFile = async(app: ElectronApplication, page: Page, type: 'styledHt
 test('GitHub Alerts live preference, source round trip and native exports', async() => {
   test.setTimeout(90000)
   const { app, page } = await launchWithMarkdown(markdown, { preferences: { githubAlerts: true } })
-  const htmlPath = '/tmp/marktext-alerts-export.html'
-  const pdfPath = '/tmp/marktext-alerts-export.pdf'
+  const htmlPath = '/tmp/inkwell-alerts-export.html'
+  const pdfPath = '/tmp/inkwell-alerts-export.pdf'
   for (const file of [htmlPath, pdfPath]) {
     if (fs.existsSync(file)) fs.unlinkSync(file)
   }
   try {
     await expect(page.locator('.mu-github-alert')).toHaveCount(5)
     const original = await getMarkdownContent(page, app)
-    await page.screenshot({ path: '/tmp/marktext-alerts-light.png' })
+    await page.screenshot({ path: '/tmp/inkwell-alerts-light.png' })
     await page.evaluate(() => window.electron.ipcRenderer.send('mt::set-user-preference', { theme: 'dark' }))
     await expect(page.locator('body')).toHaveClass(/dark/)
-    await page.screenshot({ path: '/tmp/marktext-alerts-dark.png' })
+    await page.screenshot({ path: '/tmp/inkwell-alerts-dark.png' })
     await page.evaluate(() => window.electron.ipcRenderer.send('mt::set-user-preference', { githubAlerts: false }))
     await expect(page.locator('.mu-github-alert')).toHaveCount(0)
     expect(await getMarkdownContent(page, app)).toBe(original)
