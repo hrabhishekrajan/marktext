@@ -45,6 +45,12 @@ pnpm run typecheck
 pnpm run test
 ```
 
+### CI/CD and releases
+
+- PRs run lint, typecheck, unit tests, E2E, and platform builds (Linux/macOS/Windows, x64 + arm64) via `.github/workflows/`.
+- Releases are cut by pushing a version tag — `git tag vX.Y.Z && git push origin vX.Y.Z` — which triggers `release.yml` to build installers for all platforms and publish a GitHub Release.
+- `upstream-sync.yml` crawls [marktext/marktext](https://github.com/marktext/marktext) hourly; when upstream `develop` moves ahead, it opens a merge PR that auto-merges once checks pass (merge conflicts are reported in a tracked issue instead).
+
 See [AGENTS.md](AGENTS.md) for the full developer guide, directory layout, and build commands per platform.
 
 ## Contribution

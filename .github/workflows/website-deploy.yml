@@ -19,6 +19,9 @@ concurrency:
 
 jobs:
   deploy:
+    # Upstream-only: deploys to the MarkText Cloudflare project using secrets
+    # this fork does not have.
+    if: github.repository == 'marktext/marktext'
     runs-on: ubuntu-latest
     permissions:
       contents: read
